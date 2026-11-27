@@ -25,11 +25,14 @@ jobs:
       - name: Build Angular
         run: npm run build
 
-      - name: Deploy to cPanel public_html
+      - name: Deploy to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          security: loose
           server-dir: ../public_html/
           local-dir: dist/sss_new/browser/
