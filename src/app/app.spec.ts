@@ -186,6 +186,11 @@ describe('App', () => {
     for (const path of ['/services', '/about', '/products', '/contact', '/products?category=UTI', '/products#equipment']) {
       expect(links).toContain(path);
     }
+    const reachActions = root.querySelector('.reach .actions')!;
+    const whatsappLink = reachActions.querySelector<HTMLAnchorElement>('.whatsapp-square')!;
+    const enquiryLink = reachActions.querySelector<HTMLAnchorElement>('a.btn')!;
+    expect(whatsappLink.href).toContain('https://wa.me/918530911502');
+    expect(whatsappLink.compareDocumentPosition(enquiryLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(root.querySelectorAll('section').length).toBe(5);
   });
 
