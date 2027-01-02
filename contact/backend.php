@@ -10,7 +10,7 @@ function config(): array
     $env = parse_ini_file(__DIR__ . '/.env', false, INI_SCANNER_RAW);
     $missing = [];
     foreach (['DB_HOST','DB_PORT','DB_NAME','DB_USER','DB_PASSWORD','SMTP_HOST',
-              'SMTP_PORT','SMTP_USERNAME','SMTP_PASSWORD','MAIL_TO','MAIL_COPY'] as $key) {
+              'SMTP_PORT','SMTP_USERNAME','SMTP_PASSWORD','MAIL_TO'] as $key) {
         if (($env[$key] ?? '') === '') {
             $missing[] = $key;
         }
@@ -108,7 +108,7 @@ function acknowledgement(PHPMailer $mail, array $row): void
         . "Best regards,\nSamudra Safety Solutions\n+91 85309 11502\n$site";
 }
 
-function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bool
+function sendEnquiryEmails(PDO $db, array $env, int $id, ?callable $deliver = null): bool
 {
     $query = $db->prepare('SELECT * FROM contact_enquiries WHERE id = ?');
     $query->execute([$id]);
@@ -121,8 +121,12 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
         $body .= ucfirst($key) . ': ' . $row[$key] . "\n";
     }
     $ok = true;
-    $deliveries = ['MAIL_TO'=>'mailed_to_at','MAIL_COPY'=>'mailed_copy_at','customer'=>'acknowledged_at'];
-    foreach ($deliveries as $recipient=>$column) {
+    $deliveries = [
+        ['address'=>$env['MAIL_TO'], 'column'=>'mailed_to_at', 'customer'=>false],
+        ['address'=>$row['email'], 'column'=>'acknowledged_at', 'customer'=>true],
+    ];
+    foreach ($deliveries as $delivery) {
+        $column = $delivery['column'];
         if ($row[$column] !== null) continue;
         try {
             $mail = new PHPMailer(true);
@@ -136,11 +140,11 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
             $mail->Timeout = 8;
             $mail->CharSet = 'UTF-8';
             $mail->setFrom($env['SMTP_USERNAME'], 'Samudra Safety Solutions');
-            if ($recipient === 'customer') {
+            if ($delivery['customer']) {
                 acknowledgement($mail, $row);
             } else {
                 $mail->addReplyTo($row['email'], $row['name']);
-                $mail->addAddress($env[$recipient]);
+                $mail->addAddress($delivery['address']);
                 $mail->Subject = sprintf('Marine enquiry SSS-%06d - %s', $id, $row['category']);
                 $mail->Body = $body;
             }
@@ -152,7 +156,7 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
             $db->prepare("UPDATE contact_enquiries SET $column = UTC_TIMESTAMP() WHERE id = ?")->execute([$id]);
         } catch (Throwable $e) {
             if ($deliver === null) {
-                error_log("Contact delivery failed for #$id ($recipient)");
+                error_log("Contact delivery failed for #$id ({$delivery['column']})");
             }
             $ok = false;
         }

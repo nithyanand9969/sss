@@ -29,7 +29,7 @@ try {
     $db = database($env);
     $source = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'], $env['DB_PASSWORD']);
     $id = saveEnquiry($db, $fields, $source);
-    $mailed = sendCopies($db, $env, $id);
+    $mailed = sendEnquiryEmails($db, $env, $id);
     respond(201, ['saved'=>true, 'mailed'=>$mailed]);
 } catch (JsonException $e) {
     respond(400, ['saved'=>false]);

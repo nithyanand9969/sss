@@ -16,7 +16,7 @@ if (($argv[1] ?? '') === 'setup') {
     }
     echo "Contact table ready.\n";
 } elseif (($argv[1] ?? '') === 'retry' && ctype_digit($argv[2] ?? '')) {
-    exit(sendCopies($db, $env, (int)$argv[2]) ? 0 : 1);
+    exit(sendEnquiryEmails($db, $env, (int)$argv[2]) ? 0 : 1);
 } else {
     exit("Usage: php manage.php setup | retry ID\n");
 }

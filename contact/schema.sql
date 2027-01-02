@@ -10,7 +10,6 @@ CREATE TABLE IF NOT EXISTS contact_enquiries (
   source_hash CHAR(64) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   mailed_to_at DATETIME NULL,
-  mailed_copy_at DATETIME NULL,
   acknowledged_at DATETIME NULL,
   INDEX rate_limit (source_hash, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
