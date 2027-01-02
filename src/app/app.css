@@ -36,11 +36,11 @@ header {
 
 .nav {
   position: relative;
-  min-height: 76px;
+  min-height: 82px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(12px, 2vw, 24px);
 }
 
 .brand {
@@ -51,7 +51,8 @@ header {
 }
 
 .brand-logo {
-  height: 96px;
+  display: block;
+  height: 72px;
   width: auto;
 }
 
@@ -59,13 +60,15 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: clamp(12px, 1.8vw, 24px);
 }
 
 nav a {
-  font-size: 14px;
+  font-size: clamp(12px, 1.05vw, 14px);
   font-weight: 700;
   color: #000;
+  white-space: nowrap;
+  transition: color .18s ease, background-color .18s ease;
 }
 
 nav a:hover {
@@ -74,7 +77,9 @@ nav a:hover {
 
 .nav-cta,
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--orange);
   color: #142f40;
   padding: 12px 19px;
@@ -528,6 +533,7 @@ textarea {
 }
 
 nav a.active { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+nav a.active:not(.nav-cta) { color: var(--blue); }
 .page-action { text-align: center; margin-top: 32px; }
 main { min-height: 55vh; }
 
@@ -535,8 +541,8 @@ main { min-height: 55vh; }
   .topbar { display: none; }
   html { scroll-padding-top: 82px; }
   header { border-bottom: 1px solid #dce7ed; }
-  .nav { min-height: 72px; gap: 10px; }
-  .brand-logo { height: 66px; }
+  .nav { min-height: 72px; gap: 8px; }
+  .brand-logo { height: 60px; }
   .mobile-call, .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -566,12 +572,12 @@ main { min-height: 55vh; }
   [aria-expanded=true] .menu-lines::after { transform: rotate(-45deg); }
   .menu-shade {
     display: block;
-    position: absolute;
-    inset: 100% 0 auto;
+    position: fixed;
+    inset: 72px 0 0;
     z-index: 1;
-    height: calc(100dvh - 72px);
     background: #03192f80;
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
   body:has(#primary-menu.open) { overflow: hidden; }
   #primary-menu {
@@ -579,8 +585,8 @@ main { min-height: 55vh; }
     position: absolute;
     z-index: 2;
     right: 0;
-    top: calc(100% + 10px);
-    width: min(92%, 410px);
+    top: calc(100% + 8px);
+    width: min(410px, calc(100vw - 24px));
     max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -613,6 +619,7 @@ main { min-height: 55vh; }
     font-size: 16px;
     text-decoration: none;
   }
+  #primary-menu a:focus-visible { outline-offset: -3px; }
   .page-icon { display: block; color: #126685; }
   #primary-menu a::after {
     content: '';
@@ -633,7 +640,7 @@ main { min-height: 55vh; }
   .menu-lines::before, .menu-lines::after { transition: transform .2s; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  #primary-menu { transition: none; }
+  #primary-menu, .menu-lines::before, .menu-lines::after { transition: none; }
 }
 
 @keyframes service-rise {
