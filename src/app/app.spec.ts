@@ -146,6 +146,19 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('.enquiry-toast')).toBeNull();
   });
 
+  it('offers a WhatsApp chat beside the contact enquiry button', () => {
+    const fixture = TestBed.createComponent(ContactPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const link = root.querySelector<HTMLAnchorElement>('.whatsapp-square')!;
+
+    expect(link.href).toContain('https://wa.me/918530911502');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+    expect(link.getAttribute('aria-label')).toContain('WhatsApp');
+    expect(link.closest('.contact-form-actions')?.querySelector('.submit-btn')).toBeTruthy();
+  });
+
   it('shows a dismissible alert on failure and preserves the enquiry', async () => {
     const fixture = TestBed.createComponent(ContactPage);
     fixture.detectChanges();

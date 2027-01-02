@@ -460,10 +460,34 @@ textarea {
 }
 
 .submit-btn {
-  margin-top: 15px;
-  width: 100%;
+  margin-top: 0;
+  flex: 1 1 auto;
   font-size: 15px;
 }
+
+.contact-form-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.whatsapp-square {
+  display: grid;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 2px solid #128c4a;
+  border-radius: 10px;
+  background: #20c76a;
+  color: white;
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.whatsapp-square svg { width: 27px; height: 27px; }
+.whatsapp-square:hover { background: #128c4a; box-shadow: 0 5px 14px #128c4a36; transform: translateY(-2px); }
+.whatsapp-square:focus-visible { outline-color: #087ca7; outline-offset: 3px; }
 
 .note {
   font-size: 12px;
@@ -528,8 +552,7 @@ textarea {
   .full {
     grid-column: auto;
   }
-
-
+  .contact-info, form { padding: 22px; }
 }
 
 nav a.active { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
