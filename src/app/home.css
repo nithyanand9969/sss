@@ -19,6 +19,8 @@ dd + dt { margin-top: 18px; border-top: 1px solid #dbe6ea; padding-top: 18px; }
 .reach { background: linear-gradient(110deg,#062a41,#075569); color: white; }
 .reach .eyebrow { color: #96e6f8; }
 .actions { font-weight: 700; gap: 22px; }
+.reach .actions { justify-content: flex-start; gap: 14px; }
+.reach .actions .btn { white-space: nowrap; }
 @media(max-width: 900px) {
   .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; }
